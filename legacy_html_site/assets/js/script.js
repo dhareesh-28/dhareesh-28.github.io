@@ -66,4 +66,26 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         });
     });
+
+    // Show More Certificates functionality
+    const showMoreBtn = document.getElementById('show-more-certs');
+    const hiddenCerts = document.querySelectorAll('.cert-hidden');
+    let isShowingAll = false;
+
+    if (showMoreBtn) {
+        showMoreBtn.addEventListener('click', () => {
+            isShowingAll = !isShowingAll;
+            hiddenCerts.forEach(cert => {
+                cert.style.display = isShowingAll ? 'flex' : 'none';
+            });
+            
+            if (isShowingAll) {
+                showMoreBtn.innerHTML = 'Show Less <i class="fas fa-chevron-up"></i>';
+            } else {
+                showMoreBtn.innerHTML = 'Show More Certificates <i class="fas fa-chevron-down"></i>';
+                // Scroll back up to certifications section
+                document.getElementById('certifications').scrollIntoView({ behavior: 'smooth' });
+            }
+        });
+    }
 });

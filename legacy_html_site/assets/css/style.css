@@ -576,46 +576,61 @@ nav.scrolled {
 }
 
 .cert-card {
-    position: relative;
-    overflow: hidden;
-    aspect-ratio: 4/3;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
     border-radius: 12px;
+    text-align: center;
+    transition: var(--transition);
+    background: rgba(30, 41, 59, 0.4);
+    border: 1px solid var(--border-color);
 }
 
-.cert-card img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform 0.5s ease;
+.cert-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(59, 130, 246, 0.4);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
 }
 
-.cert-overlay {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 100%;
-    padding: 20px;
-    background: linear-gradient(to top, rgba(15, 23, 42, 0.95), rgba(15, 23, 42, 0));
-    transform: translateY(100%);
+.cert-icon {
+    font-size: 3rem;
+    color: var(--primary);
+    margin-bottom: 20px;
+    background: -webkit-linear-gradient(135deg, var(--primary), var(--secondary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
     transition: var(--transition);
 }
 
-.cert-card:hover img {
+.cert-card:hover .cert-icon {
     transform: scale(1.1);
 }
 
-.cert-card:hover .cert-overlay {
-    transform: translateY(0);
-}
-
-.cert-overlay h4 {
+.cert-content h4 {
     font-size: 1.1rem;
-    margin-bottom: 5px;
+    margin-bottom: 10px;
+    color: white;
 }
 
-.cert-overlay p {
-    font-size: 0.85rem;
-    color: var(--text-muted);
+.cert-content p {
+    font-size: 0.9rem;
+    color: var(--primary);
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: var(--transition);
+}
+
+.cert-card:hover .cert-content p {
+    gap: 12px;
+}
+
+.cert-hidden {
+    display: none;
 }
 
 /* ==========================================================================
